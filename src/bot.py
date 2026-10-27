@@ -407,7 +407,7 @@ async def handle_quick_menu_callback(update: Update, context: ContextTypes.DEFAU
             "• 🛗 *Lift Padding:* Must book with Estate Office 3 days prior ($300 penalty if unpadded)\n"
             "• 🗑️ *Bulky Waste & Cardboard Disposal:* Take lift down to *Level 2 Bin Area* (do not force large boxes into common floor rubbish chutes)\n"
             "• 🎨 *Official Balcony Paint:* Dulux Thick Smoke (`96YR 09/033`)\n"
-            "• 🎨 *Official Interior Paint:* Intermatt BS E55 (White)"
+            "• 🎨 *Official Interior Paint:* SKK Intermatt (Code: `BS 00E55` White)"
         )
     elif action == "menu_iplus":
         text = (

@@ -47,7 +47,16 @@ class TestFastFAQ(unittest.TestCase):
         text, tools = res
         self.assertIn("Dulux Thick Smoke", text)
         self.assertIn("96YR 09/033", text)
+        self.assertIn("SKK Intermatt", text)
+        self.assertIn("BS 00E55", text)
         self.assertIn("search_bylaws_and_handbook", tools)
+
+    def test_interior_white_paint_match(self):
+        res = match_fast_faq("what white paint is used for unit walls?")
+        self.assertIsNotNone(res)
+        text, tools = res
+        self.assertIn("SKK Intermatt", text)
+        self.assertIn("BS 00E55", text)
 
     def test_maintenance_fees_match(self):
         res = match_fast_faq("how much are the maintenance fees?")

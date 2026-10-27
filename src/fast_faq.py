@@ -128,11 +128,12 @@ FAQ_RULES = [
     ),
     # 6. Official Estate Paint Codes
     (
-        re.compile(r"\b(paint|colour|color)\b.*\b(code|balcony|interior|wall|dulux|intermatt)\b|\b(balcony paint|official paint)\b", re.IGNORECASE),
+        re.compile(r"\b(paint|colour|color)\b.*\b(code|balcony|interior|wall|ceiling|dulux|intermatt|skk)\b|\b(balcony paint|official paint|white paint)\b", re.IGNORECASE),
         (
             "🎨 *Official Estate Paint Specifications*\n\n"
-            "• *Balcony Wall & Ceiling:* Dulux Thick Smoke (Code: `96YR 09/033`)\n"
-            "• *Interior Walls (White):* Intermatt BS E55 (White)\n\n"
+            "• *Interior Walls & Ceilings (White):* SKK Intermatt (Colour Code: `BS 00E55` / White)\n"
+            "  _(Manufacturer: SK Kaken. Available wholesale in 20L drums or repackaged in 1L/5L tins from local paint shops)_\n"
+            "• *Balcony Wall & Ceiling:* Dulux Thick Smoke (Code: `96YR 09/033`)\n\n"
             "⚠️ *Bylaw Notice:* External balcony walls and ceilings must remain painted in Dulux Thick Smoke to maintain estate facade uniformity."
         ),
         ["search_bylaws_and_handbook"],

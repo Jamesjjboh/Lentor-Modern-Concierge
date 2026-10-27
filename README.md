@@ -78,7 +78,7 @@ flowchart TD
 
 | Tool | Purpose | Data Source |
 | :--- | :--- | :--- |
-| `search_bylaws_and_handbook(query)` | Queries official MCST by-laws, paint specifications (Intermatt BS E55, Dulux Thick Smoke 96YR 09/033), 8 appliance manuals (SMEG, Yale, Rheem, Mitsubishi), 21 supplier hotlines, Novade defect logging, and renovation rules. | `data/processed/bylaws_handbook.json` + `appliance_manuals.json` + `estate_contacts.json` |
+| `search_bylaws_and_handbook(query)` | Queries official MCST by-laws, paint specifications (SKK Intermatt BS 00E55, Dulux Thick Smoke 96YR 09/033), 8 appliance manuals (SMEG, Yale, Rheem, Mitsubishi), 21 supplier hotlines, Novade defect logging, and renovation rules. | `data/processed/bylaws_handbook.json` + `appliance_manuals.json` + `estate_contacts.json` |
 | `search_mall_directory(category, shop_name)` | Looks up Lentor Modern Mall shops (CS Fresh, Minmed Clinic, Guardian, Toast Box, Mulberry Learning childcare), floor levels (`B1`, `L1`, `L2`), hours, direct online ordering/queuing links (via ResiQ), and verified resident discounts. | `data/processed/mall_directory.json` |
 | `get_verified_community_tips(topic)` | Retrieves verified crowdsourced neighbour tips (Level 2 delivery intercom, 3.8m loading bay clearance, induction lock quirks, aircon piping SWG requirements, evening grocery discounts). | `data/processed/verified_community_tips.json` + Firestore approved tips |
 | `generate_mcst_email_draft(issue_type, details)` | Formats structured, professional inquiries addressed to the Managing Agent (CBRE at `managementoffice@LT-MODERN.COM`). | Dynamic Agent Template |
@@ -152,9 +152,8 @@ An instant, text-first dashboard (no chart rendering), with inline buttons `[ 7d
 ### 7. Responsive UX: In-Chat Status Bubbles & 1-Tap Fallback Action Cards
 * **In-Chat Progress Status Bubble:** Matches modern interactive bot UX by posting immediate feedback directly below the resident's message (`🛎️ Looking that up for you...` for text, `📥 Receiving photo...` $\rightarrow$ `🔍 Checking details from your photo...` for photos) and seamlessly editing it into the response.
 * **Typing Indicator Heartbeat:** Background heartbeat task continuously refreshes Telegram's `ChatAction.TYPING` every 3.5 seconds, ensuring residents always see that the bot is actively thinking and working on their question.
-* **Warm Container Response:** Cloud Run maintains `--min-instances 1` to eliminate container cold starts.
+* **Sub-Second Cold Starts with Startup CPU Boost:** Cloud Run scales to zero (`--min-instances 0`) for true \$0.00/mo idle hosting, while leveraging `--cpu-boost` to burst CPU during cold boot, keeping cold start response times brisk.
 * **Empathetic Concierge Fallback Cards:** If a resident asks a question outside existing bylaws or directories, the bot provides warm concierge signposting and attaches 1-tap action buttons:
-  * `[ ✉️ Draft Email to MA ]`: Generates a formatted inquiry email to CBRE (`managementoffice@LT-MODERN.COM`).
   * `[ 🏢 On-Site Contacts ]`: Displays estate office phone hotlines and locations.
   * `[ ◀️ Quick Menu ]`: Jumps back to main quick shortcuts.
 

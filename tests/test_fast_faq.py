@@ -10,7 +10,7 @@ class TestFastFAQ(unittest.TestCase):
         res = match_fast_faq("What time does the gym open?")
         self.assertIsNotNone(res)
         text, tools = res
-        self.assertIn("6:00 AM – 10:00 PM daily", text)
+        self.assertIn("6:30 AM – 11:00 PM daily", text)
         self.assertIn("search_bylaws_and_handbook", tools)
 
     def test_swimming_pool_match(self):
@@ -186,7 +186,7 @@ class TestFastFAQ(unittest.TestCase):
     def test_agent_run_query_fast_path(self):
         agent = LentorAgent(api_key=None)
         text, tools = agent.run_query("gym hours")
-        self.assertIn("6:00 AM – 10:00 PM daily", text)
+        self.assertIn("6:30 AM – 11:00 PM daily", text)
         self.assertIn("search_bylaws_and_handbook", tools)
 
     def test_qb_premium_discount_match(self):

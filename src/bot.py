@@ -350,8 +350,8 @@ async def handle_quick_menu_callback(update: Update, context: ContextTypes.DEFAU
     elif action == "menu_facilities":
         text = (
             "🏊 *Recreational Facilities Guide:*\n\n"
-            "• 🏋️ *Indoor Gym (Level 4 Clubhouse):* *6:00 AM – 10:00 PM daily*\n"
-            "  _Extended from 8am for morning workouts! Automated door access cuts off at 10pm sharp._\n"
+            "• 🏋️ *Indoor Gym (Level 4 Clubhouse):* *6:30 AM – 11:00 PM daily*\n"
+            "  _Automated door access cuts off at 11pm sharp._\n"
             "• 🏊 *50m Lap Pool & Pools (Level 4):* 7:00 AM – 10:00 PM daily\n"
             "• 🎾 *Tennis Court (Level 4):* 8:00 AM – 10:00 PM (Book via iPlus Living)\n"
             "• 💼 *Business Lounge & Co-Working (Level 4 Clubhouse):* Open until 10:00 PM daily\n"

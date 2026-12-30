@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.0.2] - 2026-12-30
+
+### Changed
+- **Indoor Gym Operating Hours Correction (`6:30 AM – 11:00 PM daily`)**:
+  - Updated Level 4 Clubhouse Indoor Gymnasium operating hours and automated door/lights/aircon cutoff times from `6:00 AM – 10:00 PM` to **`6:30 AM – 11:00 PM daily`** following resident bug reports.
+  - Synchronized across `src/fast_faq.py` (Rule #1), `src/bot.py` (`menu_facilities`), `data/processed/bylaws_handbook.json`, `data/processed/verified_community_tips.json`, `README.md`, and `tests/test_fast_faq.py`.
+
+---
+
 ## [2.0.1] - 2026-10-07
 
 - **Main Door Digital Lock (Yale YDM7116A) & Yale Home App Integration**:

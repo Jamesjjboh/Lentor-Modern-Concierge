@@ -31,8 +31,8 @@ FAQ_RULES = [
         re.compile(r"\b(gym|fitness center)\b.*\b(hours?|open|timing|close|schedule)\b|\b(what time|when).*\b(gym)\b", re.IGNORECASE),
         (
             "🏋️ *Indoor Gym (Level 4 Clubhouse)*\n\n"
-            "• *Operating Hours:* *6:00 AM – 10:00 PM daily*\n"
-            "• _Note:_ Extended from 8:00 AM for early morning workouts! Automated door access cuts off at 10:00 PM sharp.\n"
+            "• *Operating Hours:* *6:30 AM – 11:00 PM daily*\n"
+            "• _Note:_ Automated door access cuts off at 11:00 PM sharp.\n"
             "• Resident access card required for glass door entry."
         ),
         ["search_bylaws_and_handbook"],
